@@ -1,0 +1,35 @@
+name: Update calendar version
+
+# Does what the local pre-commit hook does, for edits made anywhere else.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'scripts/stamp-version.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: stamp-version
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: node scripts/stamp-version.mjs
+      - name: Save and publish the new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo 'Version is already up to date.'; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update calendar version' -- docs/embed.html docs/version.json
+          git push origin HEAD:main
+          # Pushes made by a workflow do not publish Pages by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

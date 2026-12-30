@@ -1,0 +1,48 @@
+name: Update Google script
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps-script/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-backend
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - id: key
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo '::warning::Google was not updated. Add the CLASPRC_JSON secret (see README), or run deploy-backend.sh yourself.'
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.ready
+        with:
+          node-version: 22
+      # Installed before the key is on disk, and without running package scripts.
+      - if: steps.key.outputs.ready
+        run: npm install --global --ignore-scripts @google/clasp@2.4.2
+      - name: Send the script to Google
+        if: steps.key.outputs.ready
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          trap 'rm -f ~/.clasprc.json' EXIT
+          (umask 077; printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json)
+          sh deploy-backend.sh
+      - name: Check that booking still works
+        if: steps.key.outputs.ready
+        run: node scripts/check-booking.mjs

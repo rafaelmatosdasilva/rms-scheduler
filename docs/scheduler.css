@@ -287,6 +287,10 @@
   .rmssch-field input:not([type="checkbox"]) { min-height: 44px; }
   .rmssch-btn, .rmssch-back { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
+/* Embeds that grow with their content (?fill=0): the page scrolls, not the widget. */
+.rmssch-fit .rmssch-slots { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
+.rmssch-fit .rmssch-form { overflow-y: visible; }
+
 /* Small phones: tighten outer padding so content keeps its width. */
 @media (max-width: 360px) {
   #rms-scheduler { padding: 14px; }
