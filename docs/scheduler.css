@@ -290,6 +290,9 @@
 /* Embeds that grow with their content (?fill=0): the page scrolls, not the widget. */
 .rmssch-fit .rmssch-slots { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
 .rmssch-fit .rmssch-form { overflow-y: visible; }
+/* Days keep a square shape, since there is no fixed height left to stretch them. */
+.rmssch-fit .rmssch-cal-grid { flex: 0 0 auto; }
+.rmssch-fit .rmssch-cell { width: 100%; aspect-ratio: 1; max-height: 68px; }
 
 /* Small phones: tighten outer padding so content keeps its width. */
 @media (max-width: 360px) {
