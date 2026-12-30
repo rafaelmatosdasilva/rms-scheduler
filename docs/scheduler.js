@@ -724,7 +724,7 @@
     var pending = type === 'inperson';
     var btnLabel = pending ? 'Confirm in-person session' : (type === 'online' ? 'Confirm online session' : 'Confirm session');
     this.shell(
-      '<div class="rmssch-form-head">Enter your details</div>' +
+      '<div class="rmssch-form-head" tabindex="-1">Enter your details</div>' +
       '<form class="rmssch-form" novalidate>' +
         '<div class="rmssch-field"><label><span class="rmssch-lbl">Your name <span class="rmssch-req">*</span></span><input name="name" type="text" required autocomplete="name" placeholder="Type your name"></label></div>' +
         '<div class="rmssch-field"><label><span class="rmssch-lbl">Your email <span class="rmssch-req">*</span></span><input name="email" type="email" required autocomplete="email" placeholder="Type your email"></label></div>' +
@@ -738,6 +738,8 @@
         '</div>' +
       '</form>');
     this.root.querySelector('[data-back]').onclick = function () { self.selectedSlot = null; self.renderPicker(); self.emit('back'); };
+    // The time button is gone, so keep keyboard and screen reader users in place.
+    this.root.querySelector('.rmssch-form-head').focus({ preventScroll: true });
     this.root.querySelector('.rmssch-form').onsubmit = function (e) { e.preventDefault(); self.submit(this); };
     // Clear a field's invalid (red) state as soon as the visitor edits it.
     this.root.querySelectorAll('.rmssch-form input, .rmssch-form textarea').forEach(function (el) {

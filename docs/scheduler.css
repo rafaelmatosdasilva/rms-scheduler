@@ -83,7 +83,7 @@
 .rmssch-ic { flex: 0 0 17px; color: currentColor; opacity: 0.85; margin-top: 1px; }
 .rmssch-ic svg { width: 17px; height: 17px; display: block; }
 
-.rmssch-form-head { font-size: 1rem; font-weight: 650; margin-bottom: 14px; }
+.rmssch-form-head { outline: none; font-size: 1rem; font-weight: 650; margin-bottom: 14px; }
 /* Fill the column so the buttons dock at the bottom, but keep a 20px minimum
    gap to the infobox/last field when the content is tall. */
 /* padding gives the inputs' focus outline room so the scroll container
@@ -151,7 +151,7 @@
 .rmssch-back:focus-visible,
 .rmssch-btn:focus-visible,
 .rmssch-daypill:focus-visible { outline-color: var(--rmssch-accent); }
-.rmssch-cell.is-off:focus-visible { outline: 2px solid var(--rmssch-border); outline-offset: -2px; }
+.rmssch-cell.is-off:focus-visible { outline: 2px solid var(--rmssch-fg); opacity: 0.8; outline-offset: -2px; }
 .rmssch-cal-nav button:focus-visible,
 .rmssch-cal-jump:focus-visible { outline: 2px solid var(--rmssch-accent); outline-offset: 1px; }
 .rmssch-cell:focus:not(:focus-visible) { outline: none; }   /* hide ring on mouse click only, keep keyboard focus */
