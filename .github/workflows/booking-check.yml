@@ -1,0 +1,47 @@
+name: Daily booking check
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: booking-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Booking calendar is not working
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: node scripts/check-booking.mjs
+
+      # An issue assigned to the owner is what sends the email. One stays open
+      # per outage, and it closes itself once the check passes again.
+      - name: Report the problem
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          REPORT: ${{ steps.check.outputs.report }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body=$(printf 'Visitors may not be able to book a session.\n\n%s\n\n[See the check](%s)' "$REPORT" "$RUN")
+          open=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq "map(select(.title == env.TITLE))[0].number // empty")
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+      - name: Close the report once it works again
+        if: success()
+        run: |
+          open=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq "map(select(.title == env.TITLE))[0].number // empty")
+          if [ -n "$open" ]; then gh issue close "$open" --comment 'Booking works again.'; fi

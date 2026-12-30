@@ -206,6 +206,15 @@
     if (this.root.style.minHeight) this.root.style.minHeight = '';
   };
 
+  // Tell the page what just happened, as a DOM event on the container. embed.html
+  // relays it to the site around the iframe. Carries the step and session type
+  // only: never a name, an email, notes or the chosen time.
+  Widget.prototype.emit = function (step, type) {
+    try {
+      this.root.dispatchEvent(new CustomEvent('rmssch:step', { detail: { step: step, type: type || 'other' } }));
+    } catch (_) {}
+  };
+
   Widget.prototype.fetchSlots = function (attempt) {
     attempt = attempt || 1;
     var self = this;
@@ -226,6 +235,7 @@
         if (attempt < 4) { setTimeout(function () { self.fetchSlots(attempt + 1); }, 700); return; }
         var aborted = err && err.name === 'AbortError';
         var detail = err ? ((err.name || 'Error') + ': ' + (err.message || String(err))) : '';
+        self.emit('load_failed');
         self.renderError(aborted ? 'Taking longer than usual to load times. Tap retry.' : 'Could not load available times.', detail);
       });
   };
@@ -491,7 +501,8 @@
       b.onclick = function () { self.hour12 = b.getAttribute('data-fmt') === '12'; self.updatePicker(); };
     });
     this.root.querySelectorAll('.rmssch-slot').forEach(function (b) {
-      b.onclick = function () { self.selectedSlot = self.slotByStart[b.getAttribute('data-slot')]; self.renderForm(); };
+      b.onclick = function () { self.selectedSlot = self.slotByStart[b.getAttribute('data-slot')]; self.renderForm();
+        self.emit('time_selected', self.selectedSlot && self.selectedSlot.type); };
     });
     // Keyboard grid navigation (arrows / Home / End / PageUp-Down).
     var grid = this.root.querySelector('.rmssch-cal-grid');
@@ -726,7 +737,7 @@
           '<button class="rmssch-btn" type="submit">' + esc(btnLabel) + ICON.check + '</button>' +
         '</div>' +
       '</form>');
-    this.root.querySelector('[data-back]').onclick = function () { self.selectedSlot = null; self.renderPicker(); };
+    this.root.querySelector('[data-back]').onclick = function () { self.selectedSlot = null; self.renderPicker(); self.emit('back'); };
     this.root.querySelector('.rmssch-form').onsubmit = function (e) { e.preventDefault(); self.submit(this); };
     // Clear a field's invalid (red) state as soon as the visitor edits it.
     this.root.querySelectorAll('.rmssch-form input, .rmssch-form textarea').forEach(function (el) {
@@ -782,7 +793,10 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         done();
-        if (data && data.ok) return self.renderConfirm(name, email, data);
+        if (data && data.ok) {
+          if (!data.spam) self.emit('booked', self.selectedSlot && self.selectedSlot.type);
+          return self.renderConfirm(name, email, data);
+        }
         if (data && data.reason === 'taken') { self.selectedSlot = null; self.start(); return; }
         resetBtn();
         showErr(errEl, (data && data.message) || 'Something went wrong. Please try again.');

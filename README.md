@@ -122,6 +122,26 @@ git add docs/embed.html docs/version.json
 
 ---
 
+### Automation (GitHub Actions)
+
+| Workflow | What it does |
+|----------|--------------|
+| **Daily booking check** | Loads the live calendar and its open times once a day, without booking. If that fails it opens an issue assigned to the repo owner (GitHub emails them) and closes it once booking works again. |
+| **Update calendar version** | Runs `stamp-version.mjs` on every push to `main` that touches `docs/`, so the version is right even without the local pre-commit hook. |
+| **Update Google script** | Runs `deploy-backend.sh` when `apps-script/` changes on `main`, then checks that booking works. Does nothing until the secret below exists. |
+
+**Turning on Google updates (once):** run `clasp login` as the account that owns the project,
+then save the whole contents of `~/.clasprc.json` as a repository secret named `CLASPRC_JSON`
+(*Settings → Secrets and variables → Actions*). That file can change every Apps Script project
+on the account, so never commit it. To revoke it, remove clasp from the Google account's
+third-party access. The repo becomes the source of truth: edits made only in the Google editor
+are replaced on the next update.
+
+GitHub pauses scheduled workflows in public repos after 60 days without a commit and emails you
+first; re-enable it from the Actions tab.
+
+---
+
 ## 3. Embed on your website
 
 ```html
@@ -173,6 +193,18 @@ Any theme token can also still be overridden with plain CSS on `#rms-scheduler`
   --rmssch-font: "Inter", sans-serif;
 }
 ```
+
+---
+
+**Messages to the page around the iframe.** `embed.html` posts two messages to its parent:
+
+| `type` | Data | Use |
+|--------|------|-----|
+| `rmssch:height` | `height` in px | Resize the iframe (with `?fill=0`) |
+| `rmssch:step` | `step` (`time_selected`, `back`, `booked`, `load_failed`) and `session` (`online`, `inperson`, `other`) | Count bookings, keep the calendar in view |
+
+They never include a name, email, notes or the chosen time. Check `event.origin` before using them.
+With `scheduler.js` directly on a page, listen for the `rmssch:step` DOM event on the container.
 
 ---
 

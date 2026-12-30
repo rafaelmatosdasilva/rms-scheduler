@@ -20,7 +20,7 @@
 
   <!-- Static tag: reliably runs inside sandboxed iframes (e.g. Figma Sites). -->
   <script
-    src="scheduler.js?v=19bbc6fc"
+    src="scheduler.js?v=2adea6f3"
     data-endpoint="https://script.google.com/macros/s/AKfycbxWJC_Y2T37JZIvZszOQw9akjr3PbOKsfIkVzJCrweSioxoYfXzoolv_4y8phA8hxcTIw/exec"
     data-title="Choose a time with Rafael"
     data-host-name="Rafael Matos da Silva"
@@ -69,6 +69,8 @@
         document.documentElement.style.height = '100%';
         document.body.style.height = '100%';
         el.style.height = '100%';
+      } else {
+        document.documentElement.classList.add('rmssch-fit');
       }
     })();
   </script>
@@ -111,20 +113,31 @@
     })();
   </script>
 
-  <!-- Report our height to the parent so it can auto-resize the iframe. -->
+  <!-- Talk to the page around the iframe:
+         rmssch:height  our height, so it can auto-resize the iframe
+         rmssch:step    time_selected / back / booked / load_failed + session type,
+                        so it can count bookings. No personal details. -->
   <script>
     (function () {
       var el = document.getElementById('rms-scheduler');
       var last = 0;
       // Target the actual embedding page's origin instead of broadcasting to any
       // parent. document.referrer is the embedder's URL on load; fall back to '*'
-      // only when it's unavailable (e.g. referrer stripped).
+      // when it's unavailable (e.g. referrer stripped), or when it is our own
+      // origin: the freshness check above reloads this page, and the referrer is
+      // then this page rather than the site around it.
       var TARGET = '*';
-      try { if (document.referrer) TARGET = new URL(document.referrer).origin; } catch (e) {}
+      try { if (document.referrer) {
+        var from = new URL(document.referrer).origin;
+        if (from !== location.origin) TARGET = from;
+      } } catch (e) {}
       function post() {
         var h = Math.ceil(el ? el.getBoundingClientRect().height : document.documentElement.scrollHeight);
         if (h && h !== last) { last = h; try { parent.postMessage({ type: 'rmssch:height', height: h }, TARGET); } catch (e) {} }
       }
+      if (el) el.addEventListener('rmssch:step', function (e) {
+        try { parent.postMessage({ type: 'rmssch:step', step: e.detail.step, session: e.detail.type }, TARGET); } catch (_) {}
+      });
       if ('ResizeObserver' in window && el) new ResizeObserver(post).observe(el);
       window.addEventListener('load', post);
       window.addEventListener('resize', post);
