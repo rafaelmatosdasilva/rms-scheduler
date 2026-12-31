@@ -13,11 +13,12 @@
   --rmssch-fg: rgba(0, 0, 0, 0.9);
   --rmssch-muted: rgba(0, 0, 0, 0.5);
   --rmssch-border: rgba(0, 0, 0, 0.1);
+  --rmssch-line: 2px;                /* every line: borders, outlines, icons */
   --rmssch-radius: 16px;
   /* The corners of the portfolio site: marks, boxes and days, and round buttons. */
   --rmssch-radius-sm: 4px;
   --rmssch-radius-md: 8px;
-  --rmssch-radius-xl: 32px;
+  --rmssch-radius-button: 12px;
   --rmssch-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   box-sizing: border-box;
@@ -61,7 +62,7 @@
 .rmssch-shell { display: flex; gap: 26px; align-items: stretch; width: 100%; flex: 1 1 auto; min-height: 0; }
 .rmssch-info {
   flex: 0 0 236px; min-width: 0; display: flex; flex-direction: column; gap: 16px;
-  padding-right: 24px; border-right: 1px solid var(--rmssch-border);
+  padding-right: 24px; border-right: var(--rmssch-line) solid var(--rmssch-border);
 }
 .rmssch-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 
@@ -102,9 +103,9 @@
 .rmssch-cal-title strong { color: var(--rmssch-fg); font-weight: 700; }
 .rmssch-cal-nav { display: flex; gap: 6px; }
 .rmssch-cal-nav button {
-  width: 44px; height: 44px; border-radius: var(--rmssch-radius-xl); font-size: 1.4rem; line-height: 1;
+  width: 44px; height: 44px; border-radius: var(--rmssch-radius-button); font-size: 1.4rem; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--rmssch-muted); border: 1px solid transparent;
+  color: var(--rmssch-muted); border: var(--rmssch-line) solid transparent;
 }
 .rmssch-cal-nav button:hover:not(:disabled) { border-color: var(--rmssch-border); color: var(--rmssch-fg); }
 .rmssch-cal-nav button:disabled { opacity: 0.3; cursor: default; }
@@ -140,7 +141,7 @@
 .rmssch-cell.is-avail,
 .rmssch-slot,
 .rmssch-back,
-.rmssch-daypill { outline: 2px solid transparent; outline-offset: -2px; }
+.rmssch-daypill { outline: var(--rmssch-line) solid transparent; outline-offset: -2px; }
 .rmssch-cell.is-avail:hover,
 .rmssch-slot:hover,
 .rmssch-back:hover,
@@ -151,12 +152,12 @@
 .rmssch-back:focus-visible,
 .rmssch-btn:focus-visible,
 .rmssch-daypill:focus-visible { outline-color: var(--rmssch-accent); }
-.rmssch-cell.is-off:focus-visible { outline: 2px solid var(--rmssch-fg); opacity: 0.8; outline-offset: -2px; }
+.rmssch-cell.is-off:focus-visible { outline: var(--rmssch-line) solid var(--rmssch-fg); opacity: 0.8; outline-offset: -2px; }
 .rmssch-cal-nav button:focus-visible,
-.rmssch-cal-jump:focus-visible { outline: 2px solid var(--rmssch-accent); outline-offset: 1px; }
+.rmssch-cal-jump:focus-visible { outline: var(--rmssch-line) solid var(--rmssch-accent); outline-offset: 1px; }
 .rmssch-cell:focus:not(:focus-visible) { outline: none; }   /* hide ring on mouse click only, keep keyboard focus */
 /* Today: subtle ring, kept when the day is also available (selected still wins). */
-.rmssch-cell.is-today { box-shadow: inset 0 0 0 1.5px var(--rmssch-border); }
+.rmssch-cell.is-today { box-shadow: inset 0 0 0 var(--rmssch-line) var(--rmssch-border); }
 .rmssch-cell.is-today.is-sel { box-shadow: none; }
 .rmssch-cell.is-sel { background: var(--rmssch-accent); color: var(--rmssch-accent-contrast); }
 .rmssch-cell-dot {
@@ -171,17 +172,17 @@
   margin-top: 12px; font-size: 0.875rem; color: var(--rmssch-muted); text-align: center;
 }
 .rmssch-cal-jump {
-  min-height: 44px; padding: 8px 14px; border-radius: var(--rmssch-radius-xl); font-size: 0.875rem; font-weight: 650;
+  min-height: 44px; padding: 8px 14px; border-radius: var(--rmssch-radius-button); font-size: 0.875rem; font-weight: 650;
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--rmssch-fg); background: var(--rmssch-surface);
-  border: 1px solid transparent; outline: 2px solid transparent; outline-offset: -2px;
+  border: var(--rmssch-line) solid transparent; outline: var(--rmssch-line) solid transparent; outline-offset: -2px;
 }
 .rmssch-cal-jump:hover { outline-color: var(--rmssch-accent); }
 
 /* -- day / time panel -- */
 .rmssch-day {
   flex: 1 1 42%; min-width: 210px; display: flex; flex-direction: column;
-  padding-left: 22px; border-left: 1px solid var(--rmssch-border);
+  padding-left: 22px; border-left: var(--rmssch-line) solid var(--rmssch-border);
 }
 .rmssch-day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .rmssch-day-title { font-size: 1.15rem; color: var(--rmssch-muted); }
@@ -189,10 +190,10 @@
 
 .rmssch-seg {
   display: inline-flex; background: var(--rmssch-surface);
-  border-radius: var(--rmssch-radius-xl); padding: 3px;
+  border-radius: calc(var(--rmssch-radius-button) + 3px); padding: 3px;
 }
 .rmssch-seg button {
-  min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: var(--rmssch-radius-xl);
+  min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: var(--rmssch-radius-button);
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.875rem; font-weight: 650; color: var(--rmssch-muted);
 }
@@ -249,7 +250,7 @@
 /* Stack the info panel on top once there isn't room for it beside the picker. */
 @media (max-width: 1140px) {
   .rmssch-shell { flex-direction: column; gap: 18px; }
-  .rmssch-info { flex: 0 0 auto; border-right: none; border-bottom: 1px solid var(--rmssch-border); padding-right: 0; padding-bottom: 18px; }
+  .rmssch-info { flex: 0 0 auto; border-right: none; border-bottom: var(--rmssch-line) solid var(--rmssch-border); padding-right: 0; padding-bottom: 18px; }
   .rmssch-info-title { font-size: 1.15rem; }
   /* Avatar sits beside the title when the panel is stacked on top. */
   .rmssch-info-head { flex-direction: row; align-items: center; gap: 14px; }
@@ -309,7 +310,7 @@
 .rmssch-selected {
   font-size: 0.9rem;
   background: color-mix(in srgb, var(--rmssch-accent) 14%, transparent);
-  border: 1px solid var(--rmssch-border); border-radius: var(--rmssch-radius-md);
+  border: var(--rmssch-line) solid var(--rmssch-border); border-radius: var(--rmssch-radius-md);
   padding: 10px 12px; margin-bottom: 14px;
 }
 .rmssch-field { margin-bottom: 20px; }
@@ -319,14 +320,14 @@
 .rmssch-field textarea {
   width: 100%; font: inherit; font-size: 0.9rem; padding: 9px 11px;
   /* Theme-adaptive border + subtle filled background. */
-  border: 1px solid color-mix(in srgb, var(--rmssch-fg) 20%, transparent);
+  border: var(--rmssch-line) solid color-mix(in srgb, var(--rmssch-fg) 20%, transparent);
   border-radius: var(--rmssch-radius-md);
   background: var(--rmssch-surface); color: inherit;
 }
 .rmssch-field input::placeholder,
 .rmssch-field textarea::placeholder { color: var(--rmssch-muted); }
 .rmssch-field input:focus,
-.rmssch-field textarea:focus { outline: 2px solid var(--rmssch-accent); outline-offset: 1px; }
+.rmssch-field textarea:focus { outline: var(--rmssch-line) solid var(--rmssch-accent); outline-offset: 1px; }
 .rmssch-field textarea { resize: vertical; min-height: 96px; }
 /* Optional "useful link" tag next to the label. */
 .rmssch-optional { color: var(--rmssch-muted); font-weight: 650; }
@@ -336,7 +337,7 @@
 .rmssch-check input[type="checkbox"] {
   appearance: none; -webkit-appearance: none;
   width: 18px; height: 18px; flex: 0 0 18px; margin: 1px 0 0; padding: 0; cursor: pointer;
-  border-radius: var(--rmssch-radius-sm); border: 1.5px solid color-mix(in srgb, var(--rmssch-fg) 30%, transparent);
+  border-radius: var(--rmssch-radius-sm); border: var(--rmssch-line) solid color-mix(in srgb, var(--rmssch-fg) 30%, transparent);
   background: var(--rmssch-surface);
   background-repeat: no-repeat; background-position: center; background-size: 12px;
 }
@@ -345,7 +346,7 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>");
 }
 .rmssch-check input[type="checkbox"]:focus { outline: none; }   /* no ring on mouse click */
-.rmssch-check input[type="checkbox"]:focus-visible { outline: 2px solid var(--rmssch-accent); outline-offset: 2px; }
+.rmssch-check input[type="checkbox"]:focus-visible { outline: var(--rmssch-line) solid var(--rmssch-accent); outline-offset: 2px; }
 .rmssch-check-field.is-invalid .rmssch-check { color: #e5484d; }
 .rmssch-check-field.is-invalid .rmssch-check input[type="checkbox"] { border-color: #e5484d; }
 /* Invalid (empty required) state: red border + red asterisk. */
@@ -369,16 +370,17 @@
 
 .rmssch-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 4px; }
 .rmssch-btn {
-  min-height: 44px; font-size: 0.875rem; font-weight: 650; padding: 10px 16px; border-radius: var(--rmssch-radius-xl);
+  min-height: 44px; font-size: 0.875rem; font-weight: 650; padding: 10px 16px; border-radius: var(--rmssch-radius-button);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 1px solid var(--rmssch-accent); background: var(--rmssch-accent);
+  border: var(--rmssch-line) solid var(--rmssch-accent); background: var(--rmssch-accent);
   color: var(--rmssch-accent-contrast);
 }
-.rmssch-btn svg { width: 19px; height: 19px; stroke-width: 2.5; }
+#rms-scheduler svg * { stroke-width: var(--rmssch-line); vector-effect: non-scaling-stroke; }
+.rmssch-btn svg { width: 19px; height: 19px; }
 .rmssch-btn:disabled { opacity: 0.6; cursor: default; }
 /* Back button: same tile treatment as calendar days (fill + hover outline). */
 .rmssch-back {
-  min-height: 44px; padding: 10px 16px; border-radius: var(--rmssch-radius-xl); border: none;
+  min-height: 44px; padding: 10px 16px; border-radius: var(--rmssch-radius-button); border: none;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.875rem; font-weight: 650;
 }
@@ -437,7 +439,7 @@
 @keyframes rmssch-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
 .rmssch-spinner {
-  width: 18px; height: 18px; border: 2px solid var(--rmssch-border);
+  width: 18px; height: 18px; border: var(--rmssch-line) solid var(--rmssch-border);
   border-top-color: var(--rmssch-accent); border-radius: 50%;
   display: inline-block; animation: rmssch-spin 0.7s linear infinite; vertical-align: middle;
 }
