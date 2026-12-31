@@ -18,7 +18,7 @@
   /* The corners of the portfolio site: marks, boxes and days, and round buttons. */
   --rmssch-radius-sm: 4px;
   --rmssch-radius-md: 8px;
-  --rmssch-radius-button: 12px;
+  --rmssch-radius-button: 20px;
   --rmssch-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   box-sizing: border-box;
