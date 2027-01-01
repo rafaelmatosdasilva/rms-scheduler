@@ -298,7 +298,7 @@
 .rmssch-fit .rmssch-slots { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
 .rmssch-fit .rmssch-form { overflow-y: visible; }
 /* Days and times are squares of one size. */
-.rmssch-fit { --rmssch-tile: clamp(56px, 7.6vw, 68px); }
+.rmssch-fit { --rmssch-tile: clamp(56px, calc(5.8vw + 14px), 84px); }
 .rmssch-fit .rmssch-cal { flex: 0 0 calc(7 * var(--rmssch-tile) + 36px); }
 .rmssch-fit .rmssch-day { flex: 1 1 0; }
 .rmssch-fit .rmssch-cal-grid { flex: 0 0 auto; grid-auto-rows: auto; }
@@ -312,6 +312,11 @@
 .rmssch-fit .rmssch-slot-time { font-size: 0.8125rem; font-weight: 700; }
 .rmssch-fit .rmssch-slot-dur { font-size: 0.75rem; }
 .rmssch-fit .rmssch-slot-dot, .rmssch-fit .rmssch-slot-place.is-online { display: none; }
+@media (min-width: 1000px) {
+  .rmssch-fit .rmssch-cell { font-size: 1.125rem; }
+  .rmssch-fit .rmssch-slot-time { font-size: 0.9375rem; }
+  .rmssch-fit .rmssch-slot-dur { font-size: 0.8125rem; }
+}
 @media (max-width: 720px) {
   /* Four next to each other on a phone. */
   .rmssch-fit { --rmssch-tile: clamp(64px, calc((100vw - 60px) / 4), 84px); }
