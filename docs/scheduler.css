@@ -208,6 +208,8 @@
   flex: 0 0 auto; min-width: 56px; padding: 8px 10px; border-radius: var(--rmssch-radius-md);
   background: var(--rmssch-surface); text-align: center; line-height: 1.15;
 }
+/* While it loads. */
+.rmssch-daypill.rmssch-skel { height: 52px; }
 .rmssch-daypill.is-sel { background: var(--rmssch-accent); color: var(--rmssch-accent-contrast); }
 .rmssch-daypill-dow { display: block; font-size: 0.875rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--rmssch-muted); }
 .rmssch-daypill.is-sel .rmssch-daypill-dow { color: var(--rmssch-accent-contrast); }
@@ -221,7 +223,7 @@
   flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable;
 }
 .rmssch-slot {
-  position: relative; width: 100%; min-height: 80px; padding: 13px; border-radius: var(--rmssch-radius-md);
+  position: relative; width: 100%; min-height: 44px; padding: 13px; border-radius: var(--rmssch-radius-md);
   border: none; text-align: center; line-height: 1.15;
 }
 /* Sparse-day helper: sits right after the slots (same gap), left-aligned. */
@@ -265,7 +267,7 @@
   /* Slots take their natural height (tight fit) but scroll past a cap. */
   .rmssch-slots { flex: 0 1 auto; max-height: 340px; }
 
-  .rmssch-daypill { min-width: 72px; min-height: 80px; }
+  .rmssch-daypill { min-width: 64px; }
   /* Day strip: edge-to-edge, no scrollbar (touch), with edge-fade gradients. */
   .rmssch-daystrip-wrap { position: relative; margin: 0 -18px 12px; }
   .rmssch-daystrip {
@@ -295,9 +297,29 @@
 /* Embeds that grow with their content (?fill=0): the page scrolls, not the widget. */
 .rmssch-fit .rmssch-slots { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
 .rmssch-fit .rmssch-form { overflow-y: visible; }
-/* Days keep a square shape, since there is no fixed height left to stretch them. */
-.rmssch-fit .rmssch-cal-grid { flex: 0 0 auto; }
+/* Days and times are squares of one size. */
+.rmssch-fit { --rmssch-tile: clamp(56px, 7.6vw, 68px); }
+.rmssch-fit .rmssch-cal { flex: 0 0 calc(7 * var(--rmssch-tile) + 36px); }
+.rmssch-fit .rmssch-day { flex: 1 1 0; }
+.rmssch-fit .rmssch-cal-grid { flex: 0 0 auto; grid-auto-rows: auto; }
 .rmssch-fit .rmssch-cell { width: 100%; aspect-ratio: 1; }
+.rmssch-fit .rmssch-slots { display: grid; grid-template-columns: repeat(auto-fill, var(--rmssch-tile)); gap: 6px; align-content: start; }
+.rmssch-fit .rmssch-slots > :not(.rmssch-slot) { grid-column: 1 / -1; margin-top: 10px; }
+.rmssch-fit .rmssch-slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: var(--rmssch-tile); height: var(--rmssch-tile); min-height: 0; padding: 0;
+}
+.rmssch-fit .rmssch-slot-time { font-size: 0.8125rem; font-weight: 700; }
+.rmssch-fit .rmssch-slot-dur { font-size: 0.75rem; }
+.rmssch-fit .rmssch-slot-dot, .rmssch-fit .rmssch-slot-place.is-online { display: none; }
+@media (max-width: 720px) {
+  /* Four next to each other on a phone. */
+  .rmssch-fit { --rmssch-tile: clamp(64px, calc((100vw - 60px) / 4), 84px); }
+  .rmssch-fit .rmssch-daypill { width: var(--rmssch-tile); height: var(--rmssch-tile); min-width: 0; padding: 0; }
+  .rmssch-fit .rmssch-slots { gap: 8px; }
+  .rmssch-fit .rmssch-slot-time { font-size: 0.9375rem; }
+  .rmssch-fit .rmssch-slot-dur { font-size: 0.8125rem; }
+}
 
 /* Small phones: tighten outer padding so content keeps its width. */
 @media (max-width: 360px) {
@@ -435,7 +457,7 @@
   border-radius: var(--rmssch-radius-md); pointer-events: none;
   animation: rmssch-pulse 1.2s ease-in-out infinite;
 }
-.rmssch-slot.rmssch-skel { min-height: 80px; }
+.rmssch-slot.rmssch-skel { min-height: 46px; }
 @keyframes rmssch-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
 .rmssch-spinner {
