@@ -221,7 +221,7 @@
   flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable;
 }
 .rmssch-slot {
-  position: relative; width: 100%; min-height: 44px; padding: 13px; border-radius: var(--rmssch-radius-md);
+  position: relative; width: 100%; min-height: 80px; padding: 13px; border-radius: var(--rmssch-radius-md);
   border: none; text-align: center; line-height: 1.15;
 }
 /* Sparse-day helper: sits right after the slots (same gap), left-aligned. */
@@ -265,7 +265,7 @@
   /* Slots take their natural height (tight fit) but scroll past a cap. */
   .rmssch-slots { flex: 0 1 auto; max-height: 340px; }
 
-  .rmssch-daypill { min-width: 64px; }
+  .rmssch-daypill { min-width: 72px; min-height: 80px; }
   /* Day strip: edge-to-edge, no scrollbar (touch), with edge-fade gradients. */
   .rmssch-daystrip-wrap { position: relative; margin: 0 -18px 12px; }
   .rmssch-daystrip {
@@ -297,7 +297,7 @@
 .rmssch-fit .rmssch-form { overflow-y: visible; }
 /* Days keep a square shape, since there is no fixed height left to stretch them. */
 .rmssch-fit .rmssch-cal-grid { flex: 0 0 auto; }
-.rmssch-fit .rmssch-cell { width: 100%; aspect-ratio: 1; max-height: 68px; }
+.rmssch-fit .rmssch-cell { width: 100%; aspect-ratio: 1; }
 
 /* Small phones: tighten outer padding so content keeps its width. */
 @media (max-width: 360px) {
@@ -435,7 +435,7 @@
   border-radius: var(--rmssch-radius-md); pointer-events: none;
   animation: rmssch-pulse 1.2s ease-in-out infinite;
 }
-.rmssch-slot.rmssch-skel { min-height: 46px; }
+.rmssch-slot.rmssch-skel { min-height: 80px; }
 @keyframes rmssch-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
 .rmssch-spinner {
