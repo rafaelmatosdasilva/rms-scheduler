@@ -103,7 +103,7 @@
 .rmssch-cal-title strong { color: var(--rmssch-fg); font-weight: 700; }
 .rmssch-cal-nav { display: flex; gap: 6px; }
 .rmssch-cal-nav button {
-  width: 44px; height: 44px; border-radius: var(--rmssch-radius-button); font-size: 1.4rem; line-height: 1;
+  width: 48px; height: 48px; border-radius: var(--rmssch-radius-button); font-size: 1.4rem; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--rmssch-muted); border: var(--rmssch-line) solid transparent;
 }
@@ -116,13 +116,13 @@
   text-align: center; margin-bottom: 8px;
 }
 /* Grid fills the calendar's remaining height; its 6 rows share that space
-   equally (never below the 46px minimum), so the day cells grow to fill. */
+   equally (never below the 48px minimum), so the day cells grow to fill. */
 .rmssch-cal-grid {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-  flex: 1 1 auto; grid-auto-rows: minmax(44px, 1fr);
+  flex: 1 1 auto; grid-auto-rows: minmax(48px, 1fr);
 }
 .rmssch-cell {
-  position: relative; min-height: 44px; border-radius: var(--rmssch-radius-button);
+  position: relative; min-height: 48px; border-radius: var(--rmssch-radius-button);
   display: flex; align-items: center; justify-content: center;
   font-size: 0.95rem; font-weight: 650;
 }
@@ -172,7 +172,7 @@
   margin-top: 12px; font-size: 0.875rem; color: var(--rmssch-muted); text-align: center;
 }
 .rmssch-cal-jump {
-  min-height: 44px; padding: 8px 14px; border-radius: var(--rmssch-radius-button); font-size: 0.875rem; font-weight: 650;
+  min-height: 48px; padding: 8px 14px; border-radius: var(--rmssch-radius-button); font-size: 0.875rem; font-weight: 650;
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--rmssch-fg); background: var(--rmssch-surface);
   border: var(--rmssch-line) solid transparent; outline: var(--rmssch-line) solid transparent; outline-offset: -2px;
@@ -193,7 +193,7 @@
   border-radius: calc(var(--rmssch-radius-button) + 3px); padding: 3px;
 }
 .rmssch-seg button {
-  min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: var(--rmssch-radius-button);
+  min-width: 48px; min-height: 48px; padding: 0 14px; border-radius: var(--rmssch-radius-button);
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.875rem; font-weight: 650; color: var(--rmssch-muted);
 }
@@ -205,7 +205,7 @@
 .rmssch-daystrip::-webkit-scrollbar-track { background: transparent; }
 .rmssch-daystrip::-webkit-scrollbar-thumb { background: var(--rmssch-border); border-radius: var(--rmssch-radius-sm); }
 .rmssch-daypill {
-  flex: 0 0 auto; min-width: 56px; padding: 8px 10px; border-radius: var(--rmssch-radius-button);
+  flex: 0 0 auto; min-width: 56px; min-height: 48px; padding: 8px 10px; border-radius: var(--rmssch-radius-button);
   background: var(--rmssch-surface); text-align: center; line-height: 1.15;
 }
 /* While it loads. */
@@ -223,7 +223,7 @@
   flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable;
 }
 .rmssch-slot {
-  position: relative; width: 100%; min-height: 44px; padding: 13px; border-radius: var(--rmssch-radius-button);
+  position: relative; width: 100%; min-height: 48px; padding: 13px; border-radius: var(--rmssch-radius-button);
   border: none; text-align: center; line-height: 1.15;
 }
 /* Sparse-day helper: sits right after the slots (same gap), left-aligned. */
@@ -291,8 +291,7 @@
   /* Taller Session-notes field so the long placeholder fits without scrolling. */
   .rmssch-field textarea { min-height: 120px; }
   /* Comfortable touch targets (but not the confirmation checkbox). */
-  .rmssch-field input:not([type="checkbox"]) { min-height: 44px; }
-  .rmssch-btn, .rmssch-back { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .rmssch-btn, .rmssch-back { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
 }
 /* Embeds that grow with their content (?fill=0): the page scrolls, not the widget. */
 .rmssch-fit .rmssch-slots { max-height: none; overflow-y: visible; scrollbar-gutter: auto; }
@@ -355,6 +354,7 @@
 .rmssch-field textarea::placeholder { color: var(--rmssch-muted); }
 .rmssch-field input:focus,
 .rmssch-field textarea:focus { outline: var(--rmssch-line) solid var(--rmssch-accent); outline-offset: 1px; }
+.rmssch-field input:not([type="checkbox"]) { min-height: 48px; }
 .rmssch-field textarea { resize: vertical; min-height: 96px; }
 /* Optional "useful link" tag next to the label. */
 .rmssch-optional { color: var(--rmssch-muted); font-weight: 650; }
@@ -397,7 +397,7 @@
 
 .rmssch-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 4px; }
 .rmssch-btn {
-  min-height: 44px; font-size: 0.875rem; font-weight: 650; padding: 10px 16px; border-radius: var(--rmssch-radius-button);
+  min-height: 48px; font-size: 0.875rem; font-weight: 650; padding: 10px 16px; border-radius: var(--rmssch-radius-button);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: var(--rmssch-line) solid var(--rmssch-accent); background: var(--rmssch-accent);
   color: var(--rmssch-accent-contrast);
@@ -407,7 +407,7 @@
 .rmssch-btn:disabled { opacity: 0.6; cursor: default; }
 /* Back button: same tile treatment as calendar days (fill + hover outline). */
 .rmssch-back {
-  min-height: 44px; padding: 10px 16px; border-radius: var(--rmssch-radius-button); border: none;
+  min-height: 48px; padding: 10px 16px; border-radius: var(--rmssch-radius-button); border: none;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.875rem; font-weight: 650;
 }
@@ -462,7 +462,7 @@
   border-radius: var(--rmssch-radius-md); pointer-events: none;
   animation: rmssch-pulse 1.2s ease-in-out infinite;
 }
-.rmssch-slot.rmssch-skel { min-height: 46px; }
+.rmssch-slot.rmssch-skel { min-height: 48px; }
 @keyframes rmssch-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
 .rmssch-spinner {
