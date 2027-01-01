@@ -319,8 +319,15 @@
 @media (max-width: 720px) {
   /* Four next to each other on a phone. */
   .rmssch-fit { --rmssch-tile: clamp(64px, calc((100vw - 60px) / 4), 84px); }
-  .rmssch-fit .rmssch-daypill { width: var(--rmssch-tile); height: var(--rmssch-tile); min-width: 0; padding: 0; }
-  .rmssch-fit .rmssch-slots { gap: 8px; }
+  /* Days and times always fill the row, also when there are only a few. */
+  .rmssch-fit .rmssch-daypill { flex: 1 0 var(--rmssch-tile); height: var(--rmssch-tile); min-width: 0; padding: 0; }
+  .rmssch-fit .rmssch-slots { grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .rmssch-fit .rmssch-slot { grid-column: span 3; width: auto; }
+  .rmssch-fit .rmssch-slot:first-of-type:nth-last-of-type(1) { grid-column: 1 / -1; }
+  .rmssch-fit .rmssch-slot:first-of-type:nth-last-of-type(2),
+  .rmssch-fit .rmssch-slot:first-of-type:nth-last-of-type(2) ~ .rmssch-slot { grid-column: span 6; }
+  .rmssch-fit .rmssch-slot:first-of-type:nth-last-of-type(3),
+  .rmssch-fit .rmssch-slot:first-of-type:nth-last-of-type(3) ~ .rmssch-slot { grid-column: span 4; }
   .rmssch-fit .rmssch-slot-time { font-size: 0.9375rem; }
   .rmssch-fit .rmssch-slot-dur { font-size: 0.8125rem; }
 }
