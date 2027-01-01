@@ -248,7 +248,7 @@
     var dows = DOW.map(function (n) { return '<span>' + n.toUpperCase() + '</span>'; }).join('');
     var cells = ''; for (var i = 0; i < 42; i++) cells += '<span class="rmssch-cell rmssch-skel"></span>';
     var pills = ''; for (var j = 0; j < 6; j++) pills += '<div class="rmssch-slot rmssch-skel"></div>';
-    var strip = ''; for (var k = 0; k < 8; k++) strip += '<span class="rmssch-daypill rmssch-skel" style="height:52px"></span>';
+    var strip = ''; for (var k = 0; k < 8; k++) strip += '<span class="rmssch-daypill rmssch-skel"></span>';
     // Mirror the loaded picker structure exactly (same header/nav/day-head) so
     // nothing shifts when real data replaces the skeleton.
     this.shell('<div class="rmssch-picker">' +
@@ -677,7 +677,9 @@
       return '<button type="button" class="rmssch-slot" data-slot="' + esc(slot.start) + '" aria-label="' + esc(aria) + '">' +
         '<span class="rmssch-slot-dot"></span>' +
         '<span class="rmssch-slot-time">' + esc(self.timeLabel(slot.start)) + '</span>' +
-        (sub ? '<span class="rmssch-slot-dur">' + esc(sub) + '</span>' : '') +
+        (sub ? '<span class="rmssch-slot-dur">' + esc(self.durationLabel(slot)) +
+          // Small squares leave this out for online sessions, as the info panel already says so.
+          (ti ? '<span class="rmssch-slot-place' + (slot.type === 'inperson' ? '' : ' is-online') + '">' + esc((self.durationLabel(slot) ? ' · ' : '') + ti.label) + '</span>' : '') + '</span>' : '') +
       '</button>';
     }).join('');
 
